@@ -1,0 +1,75 @@
+/* Fixed, transparent header. Blend mode keeps it legible over dark video. */
+.hdr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 50;
+  color: #111;
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+.hdr__item {
+  position: absolute; top: clamp(14px, 1.15vw, 28px);
+  font-size: var(--fs-s); letter-spacing: 0.02em; text-transform: uppercase;
+  line-height: 1.3; white-space: nowrap; pointer-events: auto;
+}
+.hdr__name { left: var(--m); }
+.hdr__clock { left: 15vw; }
+.hdr__nav { left: 36.5vw; display: flex; column-gap: 9.35vw; }
+.hdr__socials { right: var(--m); display: flex; column-gap: 1.7vw; }
+.hdr__menu { display: none; right: var(--m); }
+
+.hdr a { transition: opacity 0.3s; }
+.hdr a:hover { opacity: 0.55; }
+
+.hdr__link { display: inline-flex; align-items: center; }
+.hdr__link .sq {
+  display: inline-block; width: 0; height: 0.5em; margin-right: 0; background: currentColor;
+  transition: width 0.45s var(--ease), margin 0.45s var(--ease);
+}
+.hdr__link.is-active .sq { width: 0.5em; margin-right: 0.95em; }
+
+.clock__place { margin-right: 0.8em; }
+.clock__time { color: inherit; opacity: 0.5; }
+.hdr .clock__time { opacity: 0.5; }
+.foot__clock .clock__time { opacity: 1; }
+
+/* Mobile menu overlay */
+.menu {
+  position: fixed; inset: 0; z-index: 70; background: #fff; color: var(--ink);
+  display: flex; flex-direction: column; padding: 16px var(--m) 24px;
+}
+.menu__top { display: flex; justify-content: space-between; align-items: center; }
+.menu__close { display: inline-flex; align-items: center; gap: 0.7em; }
+.menu__nav { display: flex; flex-direction: column; margin-top: 16vw; }
+.menu__link { font-size: 13vw; line-height: 1.05; letter-spacing: -0.04em; padding: 0.04em 0; }
+.menu__foot { margin-top: auto; display: grid; gap: 18px; }
+.menu__mail { font-size: 6vw; letter-spacing: -0.03em; display: flex; justify-content: space-between; align-items: baseline; }
+.menu__socials { display: flex; gap: 24px; }
+
+@media (max-width: 900px) {
+  .hdr {
+    mix-blend-mode: normal;
+  }
+
+  .hdr__item {
+    top: 16px;
+  }
+
+  .hdr__clock,
+  .hdr__nav,
+  .hdr__socials {
+    display: none;
+  }
+
+  .hdr__menu {
+    display: block;
+  }
+}
+
+/* Orange brand name */
+.hdr__name {
+  color: #FF5B04;
+}
