@@ -92,7 +92,7 @@
   padding: 2vw 0 1.6vw;
 }
 
-@media (max-width: px) {
+@media (max-width: 900px) {
   .about { grid-template-columns: 1fr; row-gap: 22px; }
   .about__title { margin-top: 0; }
   .about__meta { margin-top: 36px; gap: 20px; }
